@@ -53,8 +53,15 @@ jobs:
         with:
           xcode-version: '16.4'
 
-      # The SDK is distributed with Swift Package Manager. CocoaPods trunk became read-only on
-      # December 2, 2026, so it's no longer published there. The xcframework zips for this tag
-      # are attached to its GitHub release by the release job in amplitude-gs-mobile-sdk.
-      - name: Validate Swift package manifest
-        run: swift package dump-package > /dev/null
+      - name: Validate Podfile
+        run: pod lib lint --allow-warnings --verbose
+      
+      - name: Zip xcframework
+        working-directory: Sources
+        run: zip -r -y AmplitudeEngagementSwift.xcframework.zip AmplitudeEngagementSwift.xcframework
+
+      - name: Publish to CocoaPods
+        env:
+          COCOAPODS_TRUNK_TOKEN: ${{ secrets.COCOAPODS_TRUNK_TOKEN }}
+        run: |
+          pod trunk push AmplitudeEngagementSwift.podspec --allow-warnings
