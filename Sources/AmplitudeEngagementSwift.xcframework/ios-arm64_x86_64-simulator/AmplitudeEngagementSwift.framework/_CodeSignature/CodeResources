@@ -18,7 +18,7 @@
 		</data>
 		<key>Modules/AmplitudeEngagementSwift.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<data>
-		ismedOsA9gcFIDl9Tnz5WsrQqo8=
+		kryohvr0MASXafhqiV5MVwfxs9A=
 		</data>
 		<key>Modules/AmplitudeEngagementSwift.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
@@ -34,11 +34,11 @@
 		</data>
 		<key>Modules/AmplitudeEngagementSwift.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		C/g4X8rjk4gRTOsGsB8pf+WZZMg=
+		d+gPxneds9YWBG7BVo6cwkKVFjI=
 		</data>
 		<key>Modules/AmplitudeEngagementSwift.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<data>
-		ismedOsA9gcFIDl9Tnz5WsrQqo8=
+		kryohvr0MASXafhqiV5MVwfxs9A=
 		</data>
 		<key>Modules/AmplitudeEngagementSwift.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
@@ -54,7 +54,7 @@
 		</data>
 		<key>Modules/AmplitudeEngagementSwift.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		/p9mjDRQbMj0gk/RxVORpvbX5aQ=
+		9fWYEYTpniN8YCD6X9lEwyKyRfc=
 		</data>
 		<key>engagement.js</key>
 		<data>
@@ -81,7 +81,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			fB/dRe6ACP+dnX+z0g75+62JJ1UDFdEojfUaDsySosc=
+			0yrK6501g/iMW4EZZPP07/4Hx8ZfOoSB7YwpXkWb7L0=
 			</data>
 		</dict>
 		<key>Modules/AmplitudeEngagementSwift.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
@@ -109,14 +109,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			w4aNEO34Hy9ezcWShqGRWvxL1b+rCi77hN341nNn4/A=
+			mJi+tAEzsQy8zHja3zVtOZ1u9L8Kyjxn8ohzWsypuv8=
 			</data>
 		</dict>
 		<key>Modules/AmplitudeEngagementSwift.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			fB/dRe6ACP+dnX+z0g75+62JJ1UDFdEojfUaDsySosc=
+			0yrK6501g/iMW4EZZPP07/4Hx8ZfOoSB7YwpXkWb7L0=
 			</data>
 		</dict>
 		<key>Modules/AmplitudeEngagementSwift.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
@@ -144,7 +144,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			Pt5BYM7zWDudBN97oyyNPlfwWpxIsC7NOUUZdVp24Eg=
+			EZ1en8kHWtkKJ+Ybo22MKZq+dtBR9RQPQAAGyo+gZbg=
 			</data>
 		</dict>
 		<key>engagement.js</key>
