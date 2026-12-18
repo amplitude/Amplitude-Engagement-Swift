@@ -187,6 +187,7 @@ public protocol AmplitudeEngagementPlugin : AnyObject {
   @available(*, deprecated, message: "Use AmplitudeEngagementPluginFactory.make(...) instead (see https://amplitude.com/docs/guides-and-surveys/guides-and-surveys-ios-sdk)")
   func getPlugin() -> any AmplitudeCore.UniversalPlugin
   func handleUrl(_ url: Foundation.URL) -> Swift.Bool
+  func _setElementTargetingEnabled(_ enabled: Swift.Bool)
   func enable()
   func disable()
   func refresh()
@@ -237,7 +238,7 @@ public enum __Flutter__AESDK_Factory {
 public enum __ReactNative__AESDK_Factory {
   public static func make(_ apiKey: Swift.String, _ options: AmplitudeEngagementSwift.AmplitudeInitOptions = AmplitudeInitOptions(), settingsTimeout: Foundation.TimeInterval = 1.25, platformVersion: Swift.String) -> any AmplitudeEngagementSwift.AmplitudeEngagement
 }
-@_hasMissingDesignatedInitializers public class AmplitudeEngagementImpl : Observation.Observable, AmplitudeEngagementSwift.AmplitudeEngagement {
+@_hasMissingDesignatedInitializers public class AmplitudeEngagementImpl : Observation.Observable, Combine.ObservableObject, AmplitudeEngagementSwift.AmplitudeEngagement {
   public static var logger: any AmplitudeEngagementSwift.AmplitudeLogger
   public var config: AmplitudeEngagementSwift.AmplitudeEngagementConfig
   public var platform: AmplitudeEngagementSwift.DevelopmentPlatform {
@@ -250,6 +251,7 @@ public enum __ReactNative__AESDK_Factory {
   public func boot(_ user_id: Swift.String, device_id: Swift.String? = nil, autoRefreshIntervalSeconds: Swift.Int = 0)
   public func boot(options: AmplitudeEngagementSwift.AmplitudeBootOptions)
   public func shutdown()
+  public func _setElementTargetingEnabled(_ enabled: Swift.Bool)
   public func enable()
   public func disable()
   public func setThemeMode(themeMode: AmplitudeEngagementSwift.ThemeMode)
@@ -269,6 +271,7 @@ public enum __ReactNative__AESDK_Factory {
   public func setRouter(_ router: @escaping (Swift.String) -> Swift.Void)
   public func unsetRouter()
   public func _setUserProperties(_ userProperties: [Swift.String : Any])
+  public typealias ObjectWillChangePublisher = Combine.ObservableObjectPublisher
   @objc deinit
 }
 final public class AmplitudeEngagementNoOpStub : AmplitudeEngagementSwift.AmplitudeEngagement {
@@ -284,6 +287,7 @@ final public class AmplitudeEngagementNoOpStub : AmplitudeEngagementSwift.Amplit
   final public func boot(_ user_id: Swift.String, device_id: Swift.String?, autoRefreshIntervalSeconds: Swift.Int)
   final public func boot(options: AmplitudeEngagementSwift.AmplitudeBootOptions)
   final public func shutdown()
+  final public func _setElementTargetingEnabled(_ enabled: Swift.Bool)
   final public func enable()
   final public func disable()
   final public func setThemeMode(themeMode: AmplitudeEngagementSwift.ThemeMode)
@@ -325,8 +329,9 @@ public enum AmplitudeServerZone : Swift.String, Swift.Codable {
   }
 }
 public struct AmplitudeInitOptions : Swift.Codable {
+  public var elementTargetingEnabled: Swift.Bool
   public func toString() -> Swift.String
-  public init(serverZone: AmplitudeEngagementSwift.AmplitudeServerZone? = nil, locale: Swift.String? = nil, logLevel: AmplitudeEngagementSwift.AmplitudeLogLevel? = nil, serverUrl: Swift.String? = nil, cdnUrl: Swift.String? = nil, mediaUrl: Swift.String? = nil, ignoreAnalyticsAutomaticScreenTracking: Swift.Bool? = nil, autoRefreshInterval: Swift.Int? = nil)
+  public init(serverZone: AmplitudeEngagementSwift.AmplitudeServerZone? = nil, locale: Swift.String? = nil, logLevel: AmplitudeEngagementSwift.AmplitudeLogLevel? = nil, serverUrl: Swift.String? = nil, cdnUrl: Swift.String? = nil, mediaUrl: Swift.String? = nil, ignoreAnalyticsAutomaticScreenTracking: Swift.Bool? = nil, autoRefreshInterval: Swift.Int? = nil, elementTargetingEnabled: Swift.Bool = true)
   public func encode(to encoder: any Swift.Encoder) throws
   public init(from decoder: any Swift.Decoder) throws
 }
