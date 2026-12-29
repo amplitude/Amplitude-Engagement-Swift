@@ -18,13 +18,11 @@ let package = Package(
         .binaryTarget(
             name: "AmplitudeEngagementSwift",
             path: "Sources/AmplitudeEngagementSwift.xcframework"),
-        .binaryTarget(name: "CQuickJS", path: "Sources/CQuickJS.xcframework"),
         .target(
             name: "AmplitudeEngagementTarget",
             dependencies: [
                 .product(name: "AmplitudeCoreFramework", package: "AmplitudeCore-Swift"),
                 .target(name: "AmplitudeEngagementSwift"),
-                .target(name: "CQuickJS"),
             ],
             path: "Sources/Wrapper"
         )
